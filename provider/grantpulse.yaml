@@ -1,0 +1,32 @@
+identity:
+  author: listingrail
+  name: grantpulse
+  label:
+    en_US: GrantPulse
+  description:
+    en_US: "Live open US federal and SLED grant search from Grants.gov, enriched with USAspending historical agency award medians. The public tier works without a key; an optional Solo or Team API key unlocks up to 50 rows per call."
+  icon: icon.svg
+  tags:
+    - search
+    - business
+    - education
+tools:
+  - tools/search_grants.yaml
+  - tools/get_grant_details.yaml
+  - tools/list_agencies.yaml
+  - tools/list_categories.yaml
+  - tools/get_closing_soon_grants.yaml
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: false
+    label:
+      en_US: GrantPulse API key (optional)
+    placeholder:
+      en_US: Paste your Solo or Team API key, or leave blank for the free public tier
+    help:
+      en_US: "Leave blank to use the free public tier (up to 10 rows per call). An active Solo ($79/mo or $790/yr) or Team ($149/mo or $1,490/yr) API key from https://grants.listingrail.com/portal unlocks up to 50 rows per call plus saved-search alerts on the website."
+    url: https://grants.listingrail.com/portal
+extra:
+  python:
+    source: provider/grantpulse.py

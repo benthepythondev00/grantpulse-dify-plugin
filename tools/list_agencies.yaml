@@ -1,0 +1,27 @@
+identity:
+  name: list_agencies
+  author: listingrail
+  label:
+    en_US: List Federal Grant Agencies
+  description:
+    en_US: List active federal agencies with open grant counts and USAspending historical award medians.
+description:
+  human:
+    en_US: List active US federal agencies with open grant counts and USAspending historical agency award medians, ordered by open opportunity count.
+  llm: "List active US federal agencies with their open grant count and USAspending.gov historical agency award median, ordered by open opportunity count. Use this to find an agency slug for search_grants or to compare federal funding pipelines."
+parameters:
+  - name: limit
+    type: number
+    required: false
+    default: 20
+    min: 1
+    max: 50
+    label:
+      en_US: Agency limit
+    human_description:
+      en_US: Maximum agencies to return, from 1 to 50.
+    llm_description: Maximum number of active federal agencies to return, ordered by open grant count, from 1 to 50.
+    form: llm
+extra:
+  python:
+    source: tools/list_agencies.py

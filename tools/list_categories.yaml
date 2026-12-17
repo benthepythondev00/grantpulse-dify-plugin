@@ -1,0 +1,15 @@
+identity:
+  name: list_categories
+  author: listingrail
+  label:
+    en_US: List Grant Categories and Eligibility
+  description:
+    en_US: List federal funding categories and applicant eligibility tags with live open grant counts.
+description:
+  human:
+    en_US: List all GrantPulse federal funding categories and normalized applicant eligibility tags with live open opportunity counts.
+  llm: "List all GrantPulse federal funding categories and normalized applicant eligibility tags with live open grant counts. Use this to find valid category and eligibility values for search_grants and get_closing_soon_grants."
+parameters: []
+extra:
+  python:
+    source: tools/list_categories.py

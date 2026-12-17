@@ -1,0 +1,134 @@
+identity:
+  name: search_grants
+  author: listingrail
+  label:
+    en_US: Search Open Federal Grants
+  description:
+    en_US: Search live open US federal and SLED grants by keyword, category, eligibility, agency, deadline window, minimum award, or row limit.
+description:
+  human:
+    en_US: Search live open US federal and SLED grant opportunities from Grants.gov with USAspending historical agency medians. Filter by keyword, funding category, applicant eligibility, agency, closing deadline, or minimum award.
+  llm: "Search the live GrantPulse index of open US federal and SLED grant opportunities sourced daily from Grants.gov and enriched with USAspending historical agency award medians. Use this when a user asks for grants, funding opportunities, NOFOs, or federal funding by topic, agency, eligibility, award size, or deadline. Returns opportunity number, title, agency, category, eligibility tags, award ceiling, closing date, days until close, USAspending agency median, synopsis, and official Grants.gov URL."
+parameters:
+  - name: query
+    type: string
+    required: false
+    default: ""
+    label:
+      en_US: Keyword
+    human_description:
+      en_US: Keyword, opportunity number, agency, or topic such as health, SBIR, education, or climate.
+    llm_description: Free-text keyword matching grant title, synopsis, opportunity number, agency, or topic. Leave empty to browse by filters.
+    placeholder:
+      en_US: health, SBIR, youth, PAR-25-079
+    form: llm
+  - name: category
+    type: string
+    required: false
+    default: ""
+    label:
+      en_US: Category slug
+    human_description:
+      en_US: Funding category slug from list_categories, such as health-grants or education-grants.
+    llm_description: Optional funding category slug returned by list_categories, for example health-grants, education-grants, or science-technology-grants.
+    form: llm
+  - name: eligibility
+    type: select
+    required: false
+    default: all
+    options:
+      - value: all
+        label:
+          en_US: All eligibilities
+      - value: nonprofit-501c3
+        label:
+          en_US: 501(c)(3) nonprofit
+      - value: small-business-sbir
+        label:
+          en_US: Small business / SBIR
+      - value: state-local-gov
+        label:
+          en_US: State and local government
+      - value: higher-ed
+        label:
+          en_US: Higher education
+      - value: healthcare
+        label:
+          en_US: Healthcare organization
+      - value: tribal
+        label:
+          en_US: Tribal government or organization
+    label:
+      en_US: Applicant eligibility
+    human_description:
+      en_US: Filter by normalized applicant eligibility tag.
+    llm_description: Optional applicant eligibility filter. Use 'all' when no eligibility filter is needed.
+    form: llm
+  - name: agency
+    type: string
+    required: false
+    default: ""
+    label:
+      en_US: Agency slug
+    human_description:
+      en_US: Agency slug from list_agencies, such as national-institutes-of-health.
+    llm_description: Optional federal agency slug returned by list_agencies, for example national-institutes-of-health or u-s-national-science-foundation.
+    form: llm
+  - name: closing_within_days
+    type: number
+    required: false
+    default: 0
+    min: 0
+    max: 365
+    label:
+      en_US: Closing within days
+    human_description:
+      en_US: Only include grants closing within this many days. Use 0 for any deadline.
+    llm_description: Optional deadline window in days from today, from 1 to 365. Use 0 or omit for any closing date.
+    form: llm
+  - name: min_award
+    type: number
+    required: false
+    default: 0
+    min: 0
+    label:
+      en_US: Minimum award (USD)
+    human_description:
+      en_US: Minimum award ceiling or estimated funding in US dollars. Use 0 for no minimum.
+    llm_description: Optional minimum award ceiling or estimated funding in US dollars. Use 0 or omit for no minimum.
+    form: llm
+  - name: sort
+    type: select
+    required: false
+    default: close_date
+    options:
+      - value: close_date
+        label:
+          en_US: Soonest deadline
+      - value: ceiling_desc
+        label:
+          en_US: Largest award ceiling first
+      - value: newest
+        label:
+          en_US: Newest opportunities first
+    label:
+      en_US: Sort order
+    human_description:
+      en_US: Sort matching grants by deadline, award ceiling, or recency.
+    llm_description: Sort order for matching grants. Use close_date for soonest deadline, ceiling_desc for largest award ceiling, or newest for recently posted opportunities.
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    default: 10
+    min: 1
+    max: 50
+    label:
+      en_US: Row limit
+    human_description:
+      en_US: Maximum rows to return. The free tier caps at 10 rows; an active API key returns up to 50.
+    llm_description: Maximum number of grant rows to return, from 1 to 50. The free public tier returns at most 10 rows per call.
+    form: llm
+extra:
+  python:
+    source: tools/search_grants.py

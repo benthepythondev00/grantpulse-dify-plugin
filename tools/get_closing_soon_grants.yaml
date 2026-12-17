@@ -1,0 +1,81 @@
+identity:
+  name: get_closing_soon_grants
+  author: listingrail
+  label:
+    en_US: Get Closing-Soon Federal Grants
+  description:
+    en_US: Return open federal grants closing within a deadline window, filterable by eligibility or agency.
+description:
+  human:
+    en_US: Return open US federal grants closing within a specified deadline window (default 30 days), optionally filtered by applicant eligibility or agency and sorted by soonest close date.
+  llm: "Return open US federal grants closing within a specified deadline window (1 to 90 days, default 30), optionally filtered by applicant eligibility or agency slug, sorted by soonest close date. Use this for deadline triage, upcoming funding deadlines, or closing-soon grant alerts."
+parameters:
+  - name: days
+    type: number
+    required: false
+    default: 30
+    min: 1
+    max: 90
+    label:
+      en_US: Deadline window (days)
+    human_description:
+      en_US: Return grants closing within this many days from today, from 1 to 90.
+    llm_description: Deadline window in days from today, from 1 to 90. Defaults to 30.
+    form: llm
+  - name: eligibility
+    type: select
+    required: false
+    default: all
+    options:
+      - value: all
+        label:
+          en_US: All eligibilities
+      - value: nonprofit-501c3
+        label:
+          en_US: 501(c)(3) nonprofit
+      - value: small-business-sbir
+        label:
+          en_US: Small business / SBIR
+      - value: state-local-gov
+        label:
+          en_US: State and local government
+      - value: higher-ed
+        label:
+          en_US: Higher education
+      - value: healthcare
+        label:
+          en_US: Healthcare organization
+      - value: tribal
+        label:
+          en_US: Tribal government or organization
+    label:
+      en_US: Applicant eligibility
+    human_description:
+      en_US: Optional filter by normalized applicant eligibility tag.
+    llm_description: Optional applicant eligibility filter. Use 'all' when no eligibility filter is needed.
+    form: llm
+  - name: agency
+    type: string
+    required: false
+    default: ""
+    label:
+      en_US: Agency slug
+    human_description:
+      en_US: Optional agency slug filter from list_agencies.
+    llm_description: Optional federal agency slug from list_agencies, for example national-institutes-of-health.
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    default: 10
+    min: 1
+    max: 50
+    label:
+      en_US: Row limit
+    human_description:
+      en_US: Maximum rows to return. The free tier caps at 10 rows; an active API key returns up to 50.
+    llm_description: Maximum number of grant rows to return, from 1 to 50. The free public tier returns at most 10 rows per call.
+    form: llm
+extra:
+  python:
+    source: tools/get_closing_soon_grants.py

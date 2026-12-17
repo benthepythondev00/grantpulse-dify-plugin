@@ -1,0 +1,39 @@
+version: 0.1.0
+type: plugin
+author: listingrail
+contact: support@grantpulse.io
+name: grantpulse
+label:
+  en_US: GrantPulse
+description:
+  en_US: "Search live open US federal and SLED grants from Grants.gov with USAspending historical agency award medians, full grant details, agency and category lookups, and closing-soon deadline filters."
+icon: icon.svg
+tags:
+  - search
+  - business
+  - education
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+plugins:
+  tools:
+    - provider/grantpulse.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: "1.11.0"
+created_at: 2026-12-17T00:00:00Z
+privacy: PRIVACY.md
+repo: https://github.com/benthepythondev00/grantpulse-dify-plugin
+verified: false
+network:
+  domains:
+    - grants.listingrail.com

@@ -1,0 +1,26 @@
+identity:
+  name: get_grant_details
+  author: listingrail
+  label:
+    en_US: Get Federal Grant Details
+  description:
+    en_US: Get the full record for one federal grant by Grants.gov opportunity number or GrantPulse grant ID.
+description:
+  human:
+    en_US: Get the full record for one federal grant by Grants.gov opportunity number or GrantPulse grant ID, including synopsis, award floor and ceiling, USAspending agency median, CFDA numbers, cost-sharing flag, and official Grants.gov link.
+  llm: "Fetch full structured metadata for a specific federal grant opportunity by its Grants.gov opportunity number (for example PAR-25-123) or the GrantPulse grant ID from a search result. Returns synopsis, award floor and ceiling, USAspending historical agency median, CFDA numbers, eligibility tags, cost-sharing flag, and the official Grants.gov URL."
+parameters:
+  - name: identifier
+    type: string
+    required: true
+    label:
+      en_US: Grant identifier
+    human_description:
+      en_US: Grants.gov opportunity number such as PAR-25-123, or a GrantPulse grant ID from a search result.
+    llm_description: The Grants.gov opportunity number (for example PAR-25-123) or the GrantPulse grant ID returned by search_grants.
+    placeholder:
+      en_US: PAR-25-123
+    form: llm
+extra:
+  python:
+    source: tools/get_grant_details.py
